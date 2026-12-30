@@ -1,0 +1,529 @@
+/* ============================================================
+   ONLINE USERS DASHBOARD
+   ============================================================ */
+
+.online-users-dashboard {
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.online-users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.online-users-header h2 {
+    margin: 0;
+    padding: 0;
+
+    font-size: 24px;
+}
+
+.online-users-header-subtitle {
+    margin-top: 5px;
+
+    color: #888;
+
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   LIVE INDICATOR
+   ============================================================ */
+
+.online-users-live-indicator {
+    display: inline-flex;
+
+    align-items: center;
+
+    margin-right: 8px;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    background: #e9f8ef;
+
+    color: #218838;
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+.online-users-live-dot {
+    width: 8px;
+    height: 8px;
+
+    margin-right: 6px;
+
+    border-radius: 50%;
+
+    background: #28a745;
+
+    animation:
+        online-users-pulse 1.5s infinite;
+}
+
+@keyframes online-users-pulse {
+
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.25;
+    }
+
+    100% {
+        opacity: 1;
+    }
+
+}
+
+
+/* ============================================================
+   REFRESH
+   ============================================================ */
+
+.online-users-refresh {
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 4px;
+
+    background: #fff;
+
+    color: #555;
+
+    text-decoration: none;
+}
+
+.online-users-refresh:hover {
+    background: #f5f5f5;
+
+    text-decoration: none;
+}
+
+
+/* ============================================================
+   SUMMARY
+   ============================================================ */
+
+.online-users-summary {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(180px, 1fr));
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.online-users-summary-card {
+    position: relative;
+
+    min-height: 85px;
+
+    padding: 18px;
+
+    border: 1px solid #e1e5e8;
+
+    border-radius: 8px;
+
+    background: #fff;
+
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.05);
+
+    overflow: hidden;
+}
+
+.online-users-summary-card-title {
+    color: #777;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+
+    margin-bottom: 8px;
+}
+
+.online-users-summary-card-value {
+    font-size: 30px;
+
+    font-weight: bold;
+
+    color: #333;
+}
+
+.online-users-summary-card-value.online {
+    color: #28a745;
+}
+
+.online-users-summary-card-value.warning {
+    color: #e0a800;
+}
+
+.online-users-summary-card-value.danger {
+    color: #dc3545;
+}
+
+.online-users-summary-icon {
+    position: absolute;
+
+    right: 15px;
+    top: 15px;
+
+    font-size: 25px;
+
+    opacity: 0.15;
+}
+
+
+/* ============================================================
+   SECTION TITLE
+   ============================================================ */
+
+.online-users-section-title {
+    margin-bottom: 10px;
+
+    color: #444;
+
+    font-size: 16px;
+
+    font-weight: bold;
+}
+
+
+/* ============================================================
+   MONITORING
+   ============================================================ */
+
+.online-users-monitor-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(300px, 1fr));
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.online-users-monitor-card {
+    border: 1px solid #e1e5e8;
+
+    border-radius: 8px;
+
+    background: #fff;
+
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.05);
+
+    overflow: hidden;
+}
+
+.online-users-monitor-card-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 15px 18px;
+
+    border-bottom: 1px solid #eee;
+}
+
+.online-users-monitor-card-title {
+    color: #555;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+}
+
+.online-users-monitor-card-value {
+    color: #333;
+
+    font-size: 22px;
+
+    font-weight: bold;
+}
+
+.online-users-monitor-card-value.normal {
+    color: #28a745;
+}
+
+.online-users-monitor-card-value.warning {
+    color: #e0a800;
+}
+
+.online-users-monitor-card-value.danger {
+    color: #dc3545;
+}
+
+.online-users-monitor-card-body {
+    padding: 10px 15px 15px;
+}
+
+.online-users-monitor-card canvas {
+    display: block;
+
+    width: 100%;
+
+    height: 180px;
+}
+
+
+/* ============================================================
+   SERVER INFORMATION
+   ============================================================ */
+
+.online-users-server-card {
+    margin-bottom: 20px;
+
+    border: 1px solid #e1e5e8;
+
+    border-radius: 8px;
+
+    background: #fff;
+
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.05);
+
+    overflow: hidden;
+}
+
+.online-users-server-header {
+    padding: 15px 18px;
+
+    border-bottom: 1px solid #eee;
+
+    color: #444;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+.online-users-server-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(150px, 1fr));
+}
+
+.online-users-server-item {
+    min-width: 0;
+
+    padding: 15px 18px;
+
+    border-right: 1px solid #eee;
+
+    border-bottom: 1px solid #eee;
+}
+
+.online-users-server-label {
+    margin-bottom: 5px;
+
+    color: #888;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+}
+
+.online-users-server-value {
+    color: #333;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    word-break: break-word;
+}
+
+
+/* ============================================================
+   TABLE CARDS
+   ============================================================ */
+
+.online-users-table-card {
+    margin-bottom: 20px;
+
+    border: 1px solid #e1e5e8;
+
+    border-radius: 8px;
+
+    background: #fff;
+
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.05);
+
+    overflow: hidden;
+}
+
+.online-users-table-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 15px 18px;
+
+    border-bottom: 1px solid #eee;
+}
+
+.online-users-table-title {
+    color: #444;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+.online-users-online-count {
+    padding: 4px 9px;
+
+    border-radius: 15px;
+
+    background: #e9f8ef;
+
+    color: #218838;
+
+    font-size: 11px;
+
+    font-weight: bold;
+}
+
+
+/* ============================================================
+   STATUS
+   ============================================================ */
+
+.online-users-status-online {
+    display: inline-flex;
+
+    align-items: center;
+
+    color: #28a745;
+
+    font-weight: bold;
+}
+
+.online-users-status-online:before {
+    content: '';
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 6px;
+
+    border-radius: 50%;
+
+    background: #28a745;
+}
+
+.online-users-status-offline {
+    display: inline-flex;
+
+    align-items: center;
+
+    color: #999;
+
+    font-weight: bold;
+}
+
+.online-users-status-offline:before {
+    content: '';
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 6px;
+
+    border-radius: 50%;
+
+    background: #aaa;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media screen and (max-width: 1000px) {
+
+    .online-users-summary {
+        grid-template-columns:
+            repeat(2, minmax(180px, 1fr));
+    }
+
+    .online-users-server-grid {
+        grid-template-columns:
+            repeat(2, minmax(150px, 1fr));
+    }
+
+}
+
+
+@media screen and (max-width: 700px) {
+
+    .online-users-header {
+        display: block;
+    }
+
+    .online-users-header > div:last-child {
+        margin-top: 12px;
+    }
+
+    .online-users-summary {
+        display: block;
+    }
+
+    .online-users-summary-card {
+        margin-bottom: 10px;
+    }
+
+    .online-users-monitor-grid {
+        display: block;
+    }
+
+    .online-users-monitor-card {
+        margin-bottom: 15px;
+    }
+
+    .online-users-server-grid {
+        display: block;
+    }
+
+    .online-users-server-item {
+        border-right: 0;
+    }
+
+}

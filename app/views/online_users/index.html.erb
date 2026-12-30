@@ -1,0 +1,747 @@
+<% content_for :header_tags do %>
+
+  <%= stylesheet_link_tag(
+        'online_users',
+        :plugin => 'online_users'
+      ) %>
+
+<% end %>
+
+
+<div class="online-users-dashboard">
+
+
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
+
+  <div class="online-users-header">
+
+    <div>
+
+      <h2>
+        <%= l(:label_online_users) %>
+      </h2>
+
+      <div class="online-users-header-subtitle">
+        Redmine server monitoring dashboard
+      </div>
+
+    </div>
+
+
+    <div>
+
+      <span
+        id="online-users-live-status"
+        class="online-users-live-indicator">
+
+        <span class="online-users-live-dot"></span>
+
+        LIVE
+
+      </span>
+
+
+      <%= link_to(
+            l(:label_online_users_refresh),
+            {
+              :controller => 'online_users',
+              :action => 'index'
+            },
+            :class => 'online-users-refresh'
+          ) %>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       SUMMARY
+       ===================================================== -->
+
+  <div class="online-users-summary">
+
+
+    <div class="online-users-summary-card">
+
+      <div class="online-users-summary-icon">
+        👥
+      </div>
+
+      <div class="online-users-summary-card-title">
+        <%= l(:label_total_users) %>
+      </div>
+
+      <div
+        id="online-users-total-value"
+        class="online-users-summary-card-value">
+
+        <%= @total_users %>
+
+      </div>
+
+    </div>
+
+
+    <div class="online-users-summary-card">
+
+      <div class="online-users-summary-icon">
+        ●
+      </div>
+
+      <div class="online-users-summary-card-title">
+        <%= l(:label_currently_online) %>
+      </div>
+
+      <div
+        id="online-users-summary-online"
+        class="online-users-summary-card-value online">
+
+        <%= @online_count %>
+
+      </div>
+
+    </div>
+
+
+    <div class="online-users-summary-card">
+
+      <div class="online-users-summary-icon">
+        ◐
+      </div>
+
+      <div class="online-users-summary-card-title">
+        <%= l(:label_offline_users) %>
+      </div>
+
+      <div
+        id="online-users-summary-offline"
+        class="online-users-summary-card-value">
+
+        <%= @offline_count %>
+
+      </div>
+
+    </div>
+
+
+    <div class="online-users-summary-card">
+
+      <div class="online-users-summary-icon">
+        %
+      </div>
+
+      <div class="online-users-summary-card-title">
+        <%= l(:label_online_percentage) %>
+      </div>
+
+      <div
+        id="online-users-summary-percentage"
+        class="online-users-summary-card-value online">
+
+        <%= @online_percentage %>%
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+  <!-- =====================================================
+       LIVE MONITORING
+       ===================================================== -->
+
+  <div class="online-users-section-title">
+    Live Server Monitoring
+  </div>
+
+
+  <div class="online-users-monitor-grid">
+
+
+    <!-- CPU -->
+
+    <div class="online-users-monitor-card">
+
+      <div class="online-users-monitor-card-header">
+
+        <span class="online-users-monitor-card-title">
+          CPU Load
+        </span>
+
+        <span
+          id="online-users-cpu-value"
+          class="online-users-monitor-card-value">
+
+          0%
+
+        </span>
+
+      </div>
+
+
+      <div class="online-users-monitor-card-body">
+
+        <canvas
+          id="online-users-cpu-chart"
+          width="600"
+          height="180">
+        </canvas>
+
+      </div>
+
+    </div>
+
+
+    <!-- MEMORY -->
+
+    <div class="online-users-monitor-card">
+
+      <div class="online-users-monitor-card-header">
+
+        <span class="online-users-monitor-card-title">
+          Memory Usage
+        </span>
+
+        <span
+          id="online-users-memory-value"
+          class="online-users-monitor-card-value">
+
+          0%
+
+        </span>
+
+      </div>
+
+
+      <div class="online-users-monitor-card-body">
+
+        <canvas
+          id="online-users-memory-chart"
+          width="600"
+          height="180">
+        </canvas>
+
+      </div>
+
+    </div>
+
+
+    <!-- DISK -->
+
+    <div class="online-users-monitor-card">
+
+      <div class="online-users-monitor-card-header">
+
+        <span class="online-users-monitor-card-title">
+          Disk Usage
+        </span>
+
+        <span
+          id="online-users-disk-value"
+          class="online-users-monitor-card-value">
+
+          0%
+
+        </span>
+
+      </div>
+
+
+      <div class="online-users-monitor-card-body">
+
+        <canvas
+          id="online-users-disk-chart"
+          width="600"
+          height="180">
+        </canvas>
+
+      </div>
+
+    </div>
+
+
+    <!-- ONLINE USERS -->
+
+    <div class="online-users-monitor-card">
+
+      <div class="online-users-monitor-card-header">
+
+        <span class="online-users-monitor-card-title">
+          Online Users
+        </span>
+
+        <span
+          id="online-users-online-value"
+          class="online-users-monitor-card-value">
+
+          <%= @online_count %>
+
+        </span>
+
+      </div>
+
+
+      <div class="online-users-monitor-card-body">
+
+        <canvas
+          id="online-users-users-chart"
+          width="600"
+          height="180">
+        </canvas>
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+  <!-- =====================================================
+       SERVER INFORMATION
+       ===================================================== -->
+
+  <div class="online-users-server-card">
+
+
+    <div class="online-users-server-header">
+
+      <span>
+        Server Information
+      </span>
+
+    </div>
+
+
+    <div class="online-users-server-grid">
+
+
+      <div class="online-users-server-item">
+
+        <div class="online-users-server-label">
+          Hostname
+        </div>
+
+        <div class="online-users-server-value">
+          <%= h(@server_info[:hostname]) %>
+        </div>
+
+      </div>
+
+
+      <div class="online-users-server-item">
+
+        <div class="online-users-server-label">
+          Operating System
+        </div>
+
+        <div class="online-users-server-value">
+          <%= h(@server_info[:os]) %>
+        </div>
+
+      </div>
+
+
+      <div class="online-users-server-item">
+
+        <div class="online-users-server-label">
+          CPU Cores
+        </div>
+
+        <div class="online-users-server-value">
+          <%= @server_info[:cpu_cores] %>
+        </div>
+
+      </div>
+
+
+      <div class="online-users-server-item">
+
+        <div class="online-users-server-label">
+          Uptime
+        </div>
+
+        <div class="online-users-server-value">
+          <%= h(@server_info[:uptime]) %>
+        </div>
+
+      </div>
+
+
+      <div class="online-users-server-item">
+
+        <div class="online-users-server-label">
+          Ruby
+        </div>
+
+        <div class="online-users-server-value">
+          <%= h(@server_info[:ruby]) %>
+        </div>
+
+      </div>
+
+
+      <div class="online-users-server-item">
+
+        <div class="online-users-server-label">
+          Rails
+        </div>
+
+        <div class="online-users-server-value">
+          <%= h(@server_info[:rails]) %>
+        </div>
+
+      </div>
+
+
+      <div class="online-users-server-item">
+
+        <div class="online-users-server-label">
+          Redmine
+        </div>
+
+        <div class="online-users-server-value">
+          <%= h(@server_info[:redmine]) %>
+        </div>
+
+      </div>
+
+
+      <div class="online-users-server-item">
+
+        <div class="online-users-server-label">
+          Disk
+        </div>
+
+        <div class="online-users-server-value">
+          <%= @server_info[:disk] %>%
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       CURRENTLY ONLINE
+       ===================================================== -->
+
+  <div class="online-users-table-card">
+
+
+    <div class="online-users-table-header">
+
+      <span class="online-users-table-title">
+        <%= l(:label_currently_online) %>
+      </span>
+
+
+      <span
+        id="online-users-table-count"
+        class="online-users-online-count">
+
+        <%= @online_count %> online
+
+      </span>
+
+    </div>
+
+
+    <% if @online_activities.any? %>
+
+
+      <table class="list">
+
+
+        <thead>
+
+          <tr>
+
+            <th>
+              <%= l(:field_login) %>
+            </th>
+
+            <th>
+              <%= l(:field_name) %>
+            </th>
+
+            <th>
+              <%= l(:label_last_seen) %>
+            </th>
+
+            <th>
+              <%= l(:label_current_page) %>
+            </th>
+
+            <th>
+              <%= l(:label_ip_address) %>
+            </th>
+
+            <th>
+              <%= l(:label_browser) %>
+            </th>
+
+            <th>
+              <%= l(:label_status) %>
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+
+          <% @online_activities.each do |activity| %>
+
+
+            <% user = activity.user %>
+
+
+            <% unless user.nil? %>
+
+
+              <tr>
+
+
+                <td>
+
+                  <%= link_to(
+                        h(user.login),
+                        user_path(user)
+                      ) %>
+
+                </td>
+
+
+                <td>
+
+                  <%= h(
+                        user.name
+                      ) %>
+
+                </td>
+
+
+                <td>
+
+                  <%= online_users_last_seen(
+                        activity
+                      ) %>
+
+                </td>
+
+
+                <td>
+
+                  <%= online_users_current_url(
+                        activity
+                      ) %>
+
+                </td>
+
+
+                <td>
+
+                  <%= online_users_ip(
+                        activity
+                      ) %>
+
+                </td>
+
+
+                <td>
+
+                  <%= online_users_browser(
+                        activity
+                      ) %>
+
+                </td>
+
+
+                <td>
+
+                  <%= online_users_status(
+                        activity
+                      ) %>
+
+                </td>
+
+
+              </tr>
+
+
+            <% end %>
+
+
+          <% end %>
+
+
+        </tbody>
+
+
+      </table>
+
+
+    <% else %>
+
+
+      <p class="nodata">
+
+        <%= l(:label_no_online_users) %>
+
+      </p>
+
+
+    <% end %>
+
+
+  </div>
+
+
+  <!-- =====================================================
+       RECENT ACTIVITY
+       ===================================================== -->
+
+  <div class="online-users-table-card">
+
+
+    <div class="online-users-table-header">
+
+      <span class="online-users-table-title">
+
+        <%= l(:label_recent_activity) %>
+
+      </span>
+
+    </div>
+
+
+    <table class="list">
+
+
+      <thead>
+
+        <tr>
+
+          <th>
+            <%= l(:field_login) %>
+          </th>
+
+          <th>
+            <%= l(:field_name) %>
+          </th>
+
+          <th>
+            <%= l(:label_last_seen) %>
+          </th>
+
+          <th>
+            <%= l(:label_current_page) %>
+          </th>
+
+          <th>
+            <%= l(:label_ip_address) %>
+          </th>
+
+          <th>
+            <%= l(:label_browser) %>
+          </th>
+
+          <th>
+            <%= l(:label_status) %>
+          </th>
+
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+
+        <% @recent_activities.each do |activity| %>
+
+
+          <% user = activity.user %>
+
+
+          <% unless user.nil? %>
+
+
+            <tr>
+
+
+              <td>
+                <%= h(user.login) %>
+              </td>
+
+
+              <td>
+                <%= h(user.name) %>
+              </td>
+
+
+              <td>
+                <%= online_users_last_seen(activity) %>
+              </td>
+
+
+              <td>
+                <%= online_users_current_url(activity) %>
+              </td>
+
+
+              <td>
+                <%= online_users_ip(activity) %>
+              </td>
+
+
+              <td>
+                <%= online_users_browser(activity) %>
+              </td>
+
+
+              <td>
+                <%= online_users_status(activity) %>
+              </td>
+
+
+            </tr>
+
+
+          <% end %>
+
+
+        <% end %>
+
+
+      </tbody>
+
+
+    </table>
+
+
+  </div>
+
+
+</div>
+
+
+<!-- ==========================================================
+     LIVE STATISTICS JAVASCRIPT
+     ========================================================== -->
+
+<%= javascript_include_tag(
+      'live_stats',
+      :plugin => 'online_users'
+    ) %>

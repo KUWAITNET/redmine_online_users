@@ -1,0 +1,32 @@
+en:
+  label_dashboard: "Dashboard"
+
+  label_online_users_refresh: "Refresh"
+
+  label_online_users: "Online Users"
+
+  label_online: "Online"
+
+  label_offline: "Offline"
+
+  label_total_users: "Total Users"
+
+  label_currently_online: "Currently Online"
+
+  label_offline_users: "Offline Users"
+
+  label_online_percentage: "Online Percentage"
+
+  label_last_seen: "Last Seen"
+
+  label_current_page: "Current Page"
+
+  label_ip_address: "IP Address"
+
+  label_browser: "Browser"
+
+  label_status: "Status"
+
+  label_no_online_users: "No users currently online"
+
+  label_recent_activity: "Recent User Activity"
