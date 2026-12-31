@@ -1,32 +1,26 @@
 en:
-  label_dashboard: "Dashboard"
-
-  label_online_users_refresh: "Refresh"
-
+  permission_view_users_dashboard: "View users dashboard"
   label_online_users: "Online Users"
-
-  label_online: "Online"
-
-  label_offline: "Offline"
-
-  label_total_users: "Total Users"
-
-  label_currently_online: "Currently Online"
-
-  label_offline_users: "Offline Users"
-
-  label_online_percentage: "Online Percentage"
-
-  label_last_seen: "Last Seen"
-
-  label_current_page: "Current Page"
-
-  label_ip_address: "IP Address"
-
-  label_browser: "Browser"
-
-  label_status: "Status"
-
-  label_no_online_users: "No users currently online"
-
-  label_recent_activity: "Recent User Activity"
+  online_users_refresh: "Refresh"
+  online_users_online: "Online"
+  online_users_offline: "Offline"
+  online_users_total: "Total users"
+  online_users_current: "Currently online"
+  online_users_offline_count: "Offline users"
+  online_users_percentage: "Online percentage"
+  online_users_last_seen: "Last seen"
+  online_users_page: "Current page"
+  online_users_ip: "IP address"
+  online_users_browser: "Browser"
+  online_users_empty: "No activity to display."
+  online_users_recent: "Recent activity"
+  online_users_description: "Users seen in the last five minutes count as online. Refresh to update the tables."
+  online_users_activity: "Live activity"
+  online_users_server: "Server information"
+  online_users_cpu: "CPU load"
+  online_users_memory: "Memory usage"
+  online_users_disk: "Disk usage"
+  online_users_hostname: "Hostname"
+  online_users_os: "Operating system"
+  online_users_cpu_cores: "CPU cores"
+  online_users_uptime: "Uptime"

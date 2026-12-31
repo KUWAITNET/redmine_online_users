@@ -1,0 +1,39 @@
+<section class="online-users-table-card">
+  <h3 class="online-users-table-header online-users-table-title"><%= title %></h3>
+  <% if activities.empty? %>
+    <p class="nodata"><%= l(:online_users_empty) %></p>
+  <% else %>
+    <div class="autoscroll">
+      <table class="list" aria-label="<%= title %>">
+        <thead>
+          <tr>
+            <% if User.current.admin? %><th><%= l(:field_login) %></th><% end %>
+            <th><%= l(:field_name) %></th>
+            <th><%= l(:online_users_last_seen) %></th>
+            <% if User.current.admin? %>
+              <th><%= l(:online_users_page) %></th>
+              <th><%= l(:online_users_ip) %></th>
+              <th><%= l(:online_users_browser) %></th>
+            <% end %>
+            <th><%= l(:field_status) %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% activities.each do |activity| %>
+            <tr>
+              <% if User.current.admin? %><td><%= activity.user.login %></td><% end %>
+              <td><%= link_to_user(activity.user) %></td>
+              <td><%= format_time(activity.last_seen) %></td>
+              <% if User.current.admin? %>
+                <td><%= UserActivity.page_path(activity.current_url) || '—' %></td>
+                <td><%= activity.ip_address.presence || '—' %></td>
+                <td><%= activity.browser.presence || '—' %></td>
+              <% end %>
+              <td><%= online_users_status(activity) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</section>

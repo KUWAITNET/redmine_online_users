@@ -1,17 +1,4 @@
 <% if User.current.logged? %>
-
-  <script type="text/javascript">
-    window.RedmineOnlineUsers = {
-      heartbeatUrl: '<%= url_for(
-        :controller => 'online_users',
-        :action => 'heartbeat'
-      ) %>'
-    };
-  </script>
-
-  <%= javascript_include_tag(
-        'heartbeat',
-        :plugin => 'online_users'
-      ) %>
-
+  <%= javascript_include_tag 'heartbeat', plugin: 'online_users',
+                             data: { heartbeat_url: online_users_heartbeat_path } %>
 <% end %>

@@ -4,6 +4,7 @@
 
 
   var interval = 5000;
+  var statisticsUrl = document.currentScript.dataset.statisticsUrl;
 
   var maximumPoints = 60;
 
@@ -408,6 +409,13 @@
     }
 
 
+    var total = data.total_users;
+    document.getElementById('online-users-total-value').textContent = total;
+    document.getElementById('online-users-summary-online').textContent = users;
+    document.getElementById('online-users-summary-offline').textContent = Math.max(0, total - users);
+    document.getElementById('online-users-summary-percentage').textContent =
+      (total ? (100 * users / total).toFixed(1) : '0') + '%';
+
     addPoint(
       cpuData,
       cpu
@@ -569,7 +577,7 @@
 
     xhr.open(
       'GET',
-      '/online_users/statistics',
+      statisticsUrl,
       true
     );
 

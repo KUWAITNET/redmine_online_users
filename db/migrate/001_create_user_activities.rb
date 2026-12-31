@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class CreateUserActivities < ActiveRecord::Migration
+class CreateUserActivities < ActiveRecord::Migration[7.2]
 
   def self.up
 

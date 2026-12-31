@@ -40,12 +40,11 @@ class UserActivity < ActiveRecord::Base
   end
 
 
-  def self.online_count
-
-    online.count
-
+  # Strip query strings and fragments from new heartbeats and older stored URLs.
+  def self.page_path(value)
+    path = value.to_s.split(/[?#]/, 2).first
+    path.first(500) if path&.start_with?('/') && !path.start_with?('//')
   end
-
 
   def self.cleanup_old_records(days)
 

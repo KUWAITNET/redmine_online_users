@@ -2,237 +2,51 @@
 
 class OnlineUsersController < ApplicationController
 
-  before_action :require_login,
-                :only => [:heartbeat]
-
-  before_action :require_admin,
-                :only => [:index, :statistics]
-
-
-  # ==========================================================
-  # DASHBOARD
-  # ==========================================================
+  before_action :require_login
+  before_action :authorize_global, only: %i[index statistics]
 
   def index
-
-    @total_users =
-      active_users_count
-
-
-    @online_activities =
-      UserActivity
-        .online
-        .includes(:user)
-        .order('last_seen DESC')
-
-
-    @online_count =
-      @online_activities.length
-
-
-    @offline_count =
-      @total_users -
-      @online_count
-
-
-    if @offline_count < 0
-
-      @offline_count = 0
-
-    end
-
-
-    if @total_users > 0
-
-      @online_percentage =
-        (
-          @online_count.to_f /
-          @total_users.to_f *
-          100
-        ).round(1)
-
-    else
-
-      @online_percentage = 0
-
-    end
-
-
-    @recent_activities =
-      UserActivity
-        .includes(:user)
-        .recent
-        .limit(100)
-
-
-    @server_info =
-      server_information
-
-
+    @total_users = visible_users.count
+    @online_activities = visible_activities.online.recent.includes(:user)
+    @online_count = @online_activities.length
+    @offline_count = [@total_users - @online_count, 0].max
+    @online_percentage = @total_users.zero? ? 0 : (100.0 * @online_count / @total_users).round(1)
+    @recent_activities = visible_activities.recent.includes(:user).limit(100)
+    @server_info = server_information if User.current.admin?
     cleanup_old_records
-
   end
-
-
-  # ==========================================================
-  # HEARTBEAT
-  # ==========================================================
 
   def heartbeat
-
-    unless User.current.logged?
-
-      render :json => {
-        :success => false
-      },
-      :status => 401
-
-      return
-
-    end
-
-
-    update_activity
-
-
-    render :json => {
-      :success => true,
-      :last_seen => Time.now.to_s
-    }
-
-
-  rescue StandardError => error
-
-    Rails.logger.error(
-      '[OnlineUsers] Heartbeat error: ' +
-      error.message.to_s
+    activity = UserActivity.find_or_initialize_by(user_id: User.current.id)
+    activity.update!(
+      last_seen: Time.current,
+      current_url: UserActivity.page_path(params[:current_url]),
+      ip_address: request.remote_ip.to_s.first(45),
+      browser: request.user_agent.to_s.first(255)
     )
-
-
-    render :json => {
-      :success => false
-    },
-    :status => 500
-
+    render json: { success: true, last_seen: activity.last_seen }
   end
-
-
-  # ==========================================================
-  # LIVE SERVER STATISTICS
-  # ==========================================================
 
   def statistics
-
-    render :json => {
-
-      :success => true,
-
-      :time => Time.now.to_i,
-
-      :cpu => server_cpu_load,
-
-      :memory => server_memory_percentage,
-
-      :disk => server_disk_percentage,
-
-      :online_users =>
-        UserActivity.online_count,
-
-      :total_users =>
-        active_users_count
-
+    data = {
+      success: true, time: Time.current.to_i,
+      online_users: visible_activities.online.count, total_users: visible_users.count
     }
-
-  rescue StandardError => error
-
-    Rails.logger.error(
-      '[OnlineUsers] Statistics error: ' +
-      error.message.to_s
-    )
-
-
-    render :json => {
-
-      :success => false
-
-    },
-    :status => 500
-
+    if User.current.admin?
+      data.merge!(cpu: server_cpu_load, memory: server_memory_percentage, disk: server_disk_percentage)
+    end
+    render json: data
   end
-
 
   private
 
-
-  # ==========================================================
-  # USERS
-  # ==========================================================
-
-  def active_users_count
-
-    User.where(
-      :status => 1
-    ).count
-
-  rescue
-
-    User.count
-
+  def visible_users
+    @visible_users ||= User.active.visible(User.current)
   end
 
-
-  # ==========================================================
-  # UPDATE USER ACTIVITY
-  # ==========================================================
-
-  def update_activity
-
-    activity =
-      UserActivity.find_by(
-        :user_id => User.current.id
-      )
-
-
-    if activity.nil?
-
-      activity =
-        UserActivity.new
-
-      activity.user_id =
-        User.current.id
-
-    end
-
-
-    activity.last_seen =
-      Time.now
-
-
-    activity.current_url =
-      safe_value(
-        params[:current_url],
-        500
-      )
-
-
-    activity.ip_address =
-      safe_value(
-        request.remote_ip,
-        45
-      )
-
-
-    activity.browser =
-      safe_value(
-        request.user_agent,
-        255
-      )
-
-
-    activity.save!
-
+  def visible_activities
+    UserActivity.where(user_id: visible_users.select(:id))
   end
-
 
   # ==========================================================
   # SERVER CPU
@@ -643,19 +457,6 @@ class OnlineUsersController < ApplicationController
   rescue
 
     'Unknown'
-
-  end
-
-
-  # ==========================================================
-  # SAFE VALUE
-  # ==========================================================
-
-  def safe_value(value, length)
-
-    value
-      .to_s
-      .slice(0, length)
 
   end
 
